@@ -1,0 +1,47 @@
+<template lwc:render-mode="light">
+    <lightning-card title="Secure Payment" icon-name="utility:credit_card">
+        <div class="slds-var-p-around_medium">
+            <form onsubmit={handleSubmit}>
+                <div class="slds-m-bottom_small">
+                    <label for="card-holder-name">Card Holder Name</label>
+                    <lightning-input type="text" label="Card Holder Name" value={cardHolderName}
+                        onchange={handleNameChange} required></lightning-input>
+                </div>
+
+                <div id="card-number"></div>
+                <div id="card-expiry"></div>
+                <div id="card-cvv"></div>
+
+                <!--                 <div class="slds-m-bottom_small">
+                    <label for="card-number">Card Number</label>
+                    <div data-id="card-number" id="card-number"  class="bambora-input-container"></div>
+                </div>
+
+                <div class="slds-grid slds-wrap slds-m-bottom_small">
+                    <div class="slds-col slds-size_1-of-2 slds-p-right_small">
+                        <label for="card-expiry">Expiry Date</label>
+                        <div data-id="card-expiry" id="card-expiry" class="bambora-input-container"></div>
+                    </div>
+                    <div class="slds-col slds-size_1-of-2 slds-p-left_small">
+                        <label for="card-cvv">CVV</label>
+                        <div data-id="card-cvv" id="card-cvv" class="bambora-input-container"></div>
+                    </div>
+                </div> -->
+
+                <div class="slds-m-vertical_medium">
+                    <lightning-button variant="brand" label="Pay Now" onclick={handlePay}
+                        class="slds-align_absolute-center"></lightning-button>
+                </div>
+
+                <template if:true={errorMessage}>
+                    <div class="slds-text-color_error slds-m-top_small">{errorMessage}</div>
+                </template>
+                <template if:true={successMessage}>
+                    <div class="slds-text-color_success slds-m-top_small">{successMessage}</div>
+                </template>
+            </form>
+        </div>
+    </lightning-card>
+</template>
+
+<!-- lwc:dom="manual" -->

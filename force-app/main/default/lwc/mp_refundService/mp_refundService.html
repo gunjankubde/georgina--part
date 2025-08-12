@@ -1,0 +1,21 @@
+<template>
+    <template if:true={isLoading}>
+        <lightning-spinner size="medium" variant="brand" alternative-text="Processing"></lightning-spinner>
+    </template>
+    <div class="slds-box">
+        <template if:false={isLoading}>
+            <template if:false={hideButton}>
+                <lightning-layout horizontal-align="center" class="slds-p-around_medium">
+                    <lightning-layout-item>
+                        <lightning-button label="Refund" title="Refund" variant="brand" onclick={handleRefund}>
+                        </lightning-button>
+                    </lightning-layout-item>
+                </lightning-layout>
+            </template>
+        </template>
+    
+        <template if:true={message}>
+            <div class={messageClass}>{message}</div>
+        </template>
+    </div>
+</template>

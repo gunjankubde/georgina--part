@@ -1,0 +1,24 @@
+<aura:component implements="flexipage:availableForAllPageTypes,forceCommunity:availableForAllPageTypes" access="global">
+    <!-- Use CDN; add https://libs.na.bambora.com as CSP Trusted Site (Script) in org + site -->
+    <ltng:require scripts="https://libs.na.bambora.com/customcheckout/1/customcheckout.js"
+                  afterScriptsLoaded="{!c.onScriptsLoaded}"/>
+
+    <div class="slds-p-around_medium">
+        <div class="slds-grid slds-gutters">
+            <div class="slds-col">
+                <label>Card Number</label>
+                <div id="card-number"></div>
+            </div>
+        </div>
+        <div class="slds-grid slds-gutters slds-m-top_small">
+            <div class="slds-col">
+                <label>Expiry (MM/YY)</label>
+                <div id="card-expiry"></div>
+            </div>
+            <div class="slds-col">
+                <label>CVV</label>
+                <div id="card-cvv"></div>
+            </div>
+        </div>
+    </div>
+</aura:component>

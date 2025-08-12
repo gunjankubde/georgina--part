@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomMetadata xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+    <label>Default</label>
+    <protected>false</protected>
+    <values>
+        <field>API_Access_Passcode__c</field>
+        <value xsi:type="xsd:string">6AC2870d43524b5F816020B1d64Ccc83</value>
+    </values>
+    <values>
+        <field>Approved_Redirect__c</field>
+        <value xsi:type="xsd:string">https://web.na.bambora.com/order/sample/approved.asp</value>
+    </values>
+    <values>
+        <field>Authorization_Header__c</field>
+        <value xsi:type="xsd:string">Passcode MzgzNjEzMTMxOjZBQzI4NzBkNDM1MjRiNUY4MTYwMjBCMWQ2NENjYzgz</value>
+    </values>
+    <values>
+        <field>Checkout_Hash_Key__c</field>
+        <value xsi:type="xsd:string">F09E93AB-4778-40A4-B73D-FAD4D749</value>
+    </values>
+    <values>
+        <field>Declined_Redirect__c</field>
+        <value xsi:type="xsd:string">https://web.na.bambora.com/order/sample/declined.asp</value>
+    </values>
+    <values>
+        <field>Initialization_URL__c</field>
+        <value xsi:type="xsd:string">https://web.na.bambora.com/scripts/payment/payment.asp?</value>
+    </values>
+    <values>
+        <field>Merchant_Id__c</field>
+        <value xsi:type="xsd:string">383613131</value>
+    </values>
+</CustomMetadata>

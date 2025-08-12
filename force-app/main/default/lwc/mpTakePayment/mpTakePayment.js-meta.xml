@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata"
+                          fqn="mpTakePayment">
+    <apiVersion>64.0</apiVersion>
+    <isExposed>true</isExposed>
+
+    <!-- Where the component can be placed -->
+    <targets>
+        <target>lightningCommunity__Page</target>      <!-- makes it draggable in Builder -->
+        <target>lightningCommunity__Default</target>   <!-- enables design-time properties -->
+    </targets>
+
+    <!-- Design-time properties for Experience Builder -->
+    <targetConfigs>
+        <targetConfig targets="lightningCommunity__Default">
+            <property name="recordId"
+                      type="String"
+                      label="Record Id (optional)"
+                      description="Supply a record Id when the component isn’t on a record page"/>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

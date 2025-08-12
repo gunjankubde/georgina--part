@@ -1,0 +1,86 @@
+<template>
+    <template if:true={isLoading}>
+        <div class="slds-m-top_medium">
+            <lightning-spinner size="medium" alternative-text="Loading payment form">
+            </lightning-spinner>
+        </div>
+    </template>
+
+    <template lwc:if={hidePayButton}>
+        <template lwc:if={hideModal}>
+            <template if:true={imageUrl}>
+                <div class="slds-align--absolute-center" style="height:50px;">
+                    <img src={imageUrl} alt="Content Document Image" style="width:300px;" />
+                </div>
+            </template>
+
+            <div lwc:if={showFeeItems}>
+                <div class="slds-p-around--medium slds-align--absolute-center">
+                    <lightning-datatable class="slds-box_border" key-field="id" data={lstFeeItems} columns={columns}
+                        onrowselection={handleRowSelection}>
+                    </lightning-datatable>
+                </div>
+                <div class="slds-p-around--medium slds-float_right">
+                    <lightning-button label="Next" onclick={handleNextRowSelection} variant="brand">
+                    </lightning-button>
+                </div>
+            </div>
+
+            <!-- Hosted Bambora iframe -->
+            <template if:true={checkoutUrl}>
+                <iframe src={checkoutUrl} key={checkoutUrl}
+                    sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation"
+                    style="width:100%; height:500px; border:none;" class="slds-m-top_medium" scrolling="no">
+                </iframe>
+            </template>
+        </template>
+        <template lwc:else>
+            <section class="slds-modal slds-fade-in-open" aria-hidden="false">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Make Payment</h2>
+                        <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                            title="Close" onclick={closeModal}>
+                            <lightning-icon icon-name="utility:close" alternative-text="close"
+                                size="small"></lightning-icon>
+                        </button>
+                    </header>
+
+                    <div class="slds-modal__content">
+                        <template if:true={imageUrl}>
+                            <div class="slds-align--absolute-center" style="height:70px;">
+                                <img src={imageUrl} alt="Content Document Image" style="width:300px;" />
+                            </div>
+                        </template>
+
+                        <div lwc:if={showFeeItems}>
+                            <div class="slds-p-around--medium slds-align--absolute-center">
+                                <lightning-datatable class="slds-box_border" key-field="id" data={lstFeeItems}
+                                    columns={columns} onrowselection={handleRowSelection}>
+                                </lightning-datatable>
+                            </div>
+                            <div class="slds-p-around--medium slds-float_right">
+                                <lightning-button label="Next" onclick={handleNextRowSelection} variant="brand">
+                                </lightning-button>
+                            </div>
+                        </div>
+
+                        <!-- Hosted Bambora iframe -->
+                        <template if:true={checkoutUrl}>
+                            <iframe src={checkoutUrl} key={checkoutUrl}
+                                sandbox="allow-scripts allow-same-origin allow-forms allow-top-navigation"
+                                style="width:100%; height:520px; border:none;" class="slds-m-top_medium" scrolling="no">
+                            </iframe>
+                        </template>
+                    </div>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
+        </template>
+    </template>
+
+    <div lwc:else class="slds-p-around--medium slds-align--absolute-center">
+        <lightning-button label="Pay Now" onclick={handlePay} variant="brand" disabled={isDisabled}>
+        </lightning-button>
+    </div>
+</template>

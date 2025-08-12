@@ -1,0 +1,21 @@
+<template>
+    <lightning-input type="number" label="Amount" value={amount}
+                     onchange={handleAmountChange} formatter="currency"
+                     data-currency-code="USD"></lightning-input>
+
+    <lightning-combobox label="Card Type" options={cardTypeOptions}
+                        value={cardType} onchange={handleCardTypeChange}></lightning-combobox>
+
+    <lightning-combobox label="Card Brand" options={cardBrandOptions}
+                        value={cardBrand} onchange={handleCardBrandChange}></lightning-combobox>
+
+    <lightning-input label="Name on Card" value={nameOnCard}
+                     onchange={handleNameChange}></lightning-input>
+
+    <div class="field"><label>Card Number</label><div id="card-number" data-id="card-number"></div></div>
+    <div class="field"><label>Expiry (MM/YY)</label><div id="card-expiry" dataid="card-expiry"></div></div>
+    <div class="field"><label>CVV</label><div id="card-cvv" data-id="card-cvv"></div></div>
+
+    <template if:true={errorMessage}><p class="error">{errorMessage}</p></template>
+    <lightning-button variant="brand" label="Pay Now" onclick={handlePay}></lightning-button>
+</template>

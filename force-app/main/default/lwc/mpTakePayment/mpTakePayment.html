@@ -1,0 +1,27 @@
+<template>
+    <template lwc:if={executeFlow}>
+        <section class="slds-modal slds-fade-in-open" aria-hidden="false">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <h2 class="slds-text-heading_medium">Make Payment</h2>
+                    <button class="slds-button slds-button_icon slds-modal__close slds-button_icon-inverse"
+                        title="Close" onclick={closeModal}>
+                        <lightning-icon icon-name="utility:close" alternative-text="close"
+                            size="small"></lightning-icon>
+                    </button>
+                </header>
+
+                <div class="slds-modal__content">
+                    <lightning-flow lwc:if={executeFlow} flow-api-name="Final_Payment"
+                        flow-input-variables={inputVariables} onstatuschange={handleStatusChange}> </lightning-flow>
+                </div>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <div lwc:else class="slds-p-around--medium slds-align--absolute-center">
+        <lightning-button label="Pay Now" onclick={handlePay} variant="brand">
+        </lightning-button>
+    </div>
+</template>
